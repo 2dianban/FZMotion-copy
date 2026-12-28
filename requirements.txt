@@ -1,0 +1,35 @@
+# FZMotion 依赖清单
+# 安装：pip install -r requirements.txt
+
+# ---------- 动捕采集与仿真预览（运行 LUMO.py 必需）----------
+mujoco>=3.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+redis>=4.5.0
+pyzmq>=25.0.0
+# LusterFrameStruct_pb2.py 是 protobuf 3.19 之前的老式生成代码，
+# 用 protobuf 4.x 会报 "Descriptors cannot be created directly"，锁在 3.20.3 最稳
+protobuf==3.20.3
+
+# ---------- 策略服务（deploy_real/server_low_level_g1_sim.py）----------
+# 需要 CUDA 版，按显卡自行选择 https://pytorch.org/get-started/locally/
+torch>=2.0.0
+tqdm>=4.65.0
+rich>=13.0.0
+
+# ---------- 真机通信（deploy_real/server_low_level_g1_real.py）----------
+# 内嵌的 unitree_sdk2py 强依赖这两个版本要求
+cyclonedds==0.10.2
+opencv-python>=4.8.0
+
+# ---------- 以下无法通过 pip 安装，需手动准备 ----------
+# isaacgym                        -> deploy_real/server_high_level_motion_lib.py（NVIDIA 官方渠道下载）
+# robot_retarget / mink           -> deploy_real/server_motion_optitrack_v2 (legacy).py
+# loop_rate_limiters              -> deploy_real/server_motion_optitrack_v2 (legacy).py
+# 上述脚本依赖缺失，目前在仓库内无法运行
+
+# ---------- 如需恢复已移除的 ReboCap 惯性动捕链路，另需 ----------
+# websockets>=12.0
+# websocket-client>=1.6.0
+# pyngrok>=7.5.0
+# h5py>=3.9.0
